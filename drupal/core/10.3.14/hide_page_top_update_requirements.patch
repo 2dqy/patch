@@ -1,0 +1,12 @@
+diff --git a/modules/update/update.module b/modules/update/update.module
+index e1ed9d852a..5012498c0c 100644
+--- a/modules/update/update.module
++++ b/modules/update/update.module
+@@ -89,6 +89,7 @@ function update_page_top() {
+     }
+     \Drupal::moduleHandler()->loadInclude('update', 'install');
+     $status = update_requirements('runtime');
++    $status = [];
+     foreach (['core', 'contrib'] as $report_type) {
+       $type = 'update_' . $report_type;
+       // hook_requirements() supports render arrays therefore we need to render
