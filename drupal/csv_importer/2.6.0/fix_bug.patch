@@ -1,0 +1,15 @@
+diff --git a/src/Parser.php b/src/Parser.php
+index 1bdd2de..55d3014 100644
+--- a/src/Parser.php
++++ b/src/Parser.php
+@@ -36,6 +36,10 @@ public function getCsvById(int $id, string $delimiter = ',') {
+ 
+     if (($csv = fopen($entity->uri->getString(), 'r')) !== FALSE) {
+       while (($row = fgetcsv($csv, 0, $delimiter)) !== FALSE) {
++        // first line remove bom
++        if (!$return) {
++          $row = str_replace("\xEF\xBB\xBF", '', $row);
++        }
+         $return[] = $row;
+       }
+ 
